@@ -38,14 +38,16 @@ jobs:
 
       - name: Verify runner Android SDK
         run: |
-          echo "ANDROID_HOME=${ANDROID_HOME:-not set}"
-          command -v sdkmanager
-          sdkmanager --version
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER"
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
+          "$SDKMANAGER" --version
 
       - name: Install Android SDK Platform 35 and Build Tools
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager --install \
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" --install \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
